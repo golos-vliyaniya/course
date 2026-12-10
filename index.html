@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мобилография и Голос влияния — Мурат Мамбетов</title>
+  <style>
+    :root {
+      --bg: #090a0d;
+      --surface: #111318;
+      --surface-2: #171a21;
+      --neon: #eaff00;
+      --neon-soft: rgba(234, 255, 0, 0.14);
+      --neon-border: rgba(234, 255, 0, 0.35);
+      --neon-glow: 0 0 28px rgba(234, 255, 0, 0.24);
+      --text: #f5f6f8;
+      --muted: #a3a9b8;
+      --line: rgba(255, 255, 255, 0.09);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 82% 8%, rgba(234, 255, 0, 0.11), transparent 42%),
+        radial-gradient(circle at 12% 38%, rgba(234, 255, 0, 0.06), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 64px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    section.hero {
+      border-top: none;
+      padding: 52px 0 64px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--neon-soft);
+      border: 1px solid var(--neon-border);
+      color: var(--neon);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5.2vw, 50px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      margin-bottom: 18px;
+      max-width: 22ch;
+    }
+
+    h1 .accent {
+      color: var(--neon);
+    }
+
+    h2 {
+      font-size: clamp(24px, 3.6vw, 36px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 750;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 15.5px;
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: #d4d8e2;
+      max-width: 68ch;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 15px 22px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      border: 1px solid transparent;
+      text-align: center;
+    }
+
+    .btn-sm {
+      padding: 10px 16px;
+      font-size: 13.5px;
+      border-radius: 11px;
+    }
+
+    .btn-neon {
+      background: var(--neon);
+      color: #090a0d;
+      box-shadow: var(--neon-glow);
+    }
+
+    .btn-neon:hover {
+      background: #f2ff52;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--neon-border);
+      color: var(--neon);
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 28px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .card.featured {
+      border-color: var(--neon-border);
+      background: linear-gradient(180deg, rgba(234, 255, 0, 0.05) 0%, var(--surface) 42%);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--neon);
+    }
+
+    .price-old {
+      font-size: 15px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .list-clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .list-clean li {
+      position: relative;
+      padding-left: 18px;
+      color: #d7dce6;
+      font-size: 14.5px;
+    }
+
+    .list-clean li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--neon);
+    }
+
+    .meta-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+      color: #cbd0dc;
+    }
+
+    .card-note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--neon);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #d7dce6;
+    }
+
+    .card-note strong.note-title {
+      display: block;
+      color: var(--neon);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .card-note p {
+      font-size: 13.5px;
+      color: #d7dce6;
+      margin-bottom: 8px;
+    }
+
+    .card-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Payment box */
+    .pay-panel {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--neon-border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--neon-glow);
+    }
+
+    .card-number-box {
+      margin-top: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .card-digits {
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--neon);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .copy-status {
+      font-size: 13px;
+      color: var(--neon);
+      min-height: 18px;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .step-item {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #090a0d;
+      background: var(--neon);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* Program modules */
+    .module-group {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .module-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .module-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--neon);
+      background: var(--neon-soft);
+      border: 1px solid var(--neon-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .lesson-item {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .lesson-item strong {
+      display: block;
+      color: #ffffff;
+      font-size: 14.5px;
+      margin-bottom: 6px;
+    }
+
+    .lesson-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+
+    .bonus-box {
+      margin-top: 18px;
+      background: linear-gradient(135deg, rgba(234, 255, 0, 0.08), var(--surface));
+      border: 1px solid var(--neon-border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    /* Author block with photo */
+    .author-grid {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 28px;
+      align-items: start;
+      margin-top: 20px;
+    }
+
+    .author-photo-card {
+      background: var(--surface);
+      border: 1px solid var(--neon-border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--neon-glow);
+    }
+
+    .author-photo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 14px;
+      background: var(--surface-2);
+    }
+
+    .author-photo-caption {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      color: #dfe3ec;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .author-photo-caption .tag {
+      color: var(--neon);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .author-facts {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .fact-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .fact-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: #e6eaf2;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .chip.neon {
+      border-color: var(--neon-border);
+      color: var(--neon);
+      background: var(--neon-soft);
+      font-weight: 600;
+    }
+
+    /* FAQ */
+    .faq-list {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .faq-item h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    /* Final CTA */
+    .final-box {
+      background: var(--surface);
+      border: 1px solid var(--neon-border);
+      border-radius: 24px;
+      padding: 34px 28px;
+      box-shadow: var(--neon-glow);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 44px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    footer a {
+      color: var(--neon);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2,
+      .grid-3,
+      .steps-grid,
+      .author-grid,
+      .author-facts,
+      .faq-list {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+
+      .card,
+      .module-card,
+      .bonus-box,
+      .pay-panel,
+      .final-box {
+        padding: 20px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- БЛОК 1. ПЕРВЫЙ ЭКРАН -->
+  <section class="hero">
+    <div class="container">
+      <div class="pill">Практика в Telegram • В своём темпе</div>
+      <h1>
+        Говорить в камеру живо и снимать на телефон <span class="accent">без студий и суфлёра</span>
+      </h1>
+      <p class="lead">
+        Два практических мини-курса в Telegram-боте для самостоятельной работы в своём темпе.
+        Выбери свою задачу сейчас: речь и зажимы перед камерой или съёмка на смартфон без лишнего обвеса.
+      </p>
+      <p class="lead" style="margin-top: 14px;">
+        Снимай на телефон так, чтобы ролики не пролистывали — без камер за миллион, студийного света и страха осуждения.
+        Покажу на реальных дублях, как выжать максимум из телефона, выставить свет, добавить движение и звук, собрать живой ролик за пару вечеров и смелее выходить в кадр.
+      </p>
+      <div class="actions">
+        <a href="#courses" class="btn btn-neon">Выбрать мини-курс</a>
+        <a href="#payment" class="btn btn-ghost">Оплата и реквизиты</a>
+        <a href="https://t.me/Murat_76video" target="_blank" rel="noopener" class="btn btn-ghost">
+          Задать вопрос @Murat_76video
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК 2. ВЫБОР МИНИ-КУРСА -->
+  <section id="courses">
+    <div class="container">
+      <div class="pill">Выбор мини-курса</div>
+      <h2>Выбери мини-курс под свою задачу</h2>
+      <p class="lead">
+        Самостоятельное прохождение в своём темпе, без обязаловки и лишней теории.
+      </p>
+
+      <div class="grid-2">
+        <!-- Карточка 1: Мобилография -->
+        <article class="card featured">
+          <div>
+            <div class="price-row">
+              <span class="price">9 900 ₸</span>
+              <span class="price-old">50 000 ₸</span>
+            </div>
+            <h3>Мини-курс по мобилографии</h3>
+            <p>
+              <strong>Для кого:</strong> Если снимаешь на телефон, но кадр выходит тёмным, трясётся или рассыпается,
+              а тащить свет и тяжелый обвес не хочется.
+            </p>
+            <p><strong>Что внутри:</strong></p>
+            <ul class="list-clean">
+              <li>Как настроить смартфон и кадр под живую съёмку без лишней возни с настройками.</li>
+              <li>Как работать со светом, ракурсом и движением камеры в реальных условиях.</li>
+              <li>Как собирать чистые дубли, чтобы картинка выглядела цельно сразу при съёмке.</li>
+              <li>14 уроков по съёмке и монтажу + бонус по страху выступления на камеру и аудиторию, критики и перфекционизма.</li>
+            </ul>
+            <div class="meta-box" style="margin-top: 16px;">
+              <strong>Формат:</strong> 14 уроков + бонус в Telegram-боте, самостоятельное прохождение в своём темпе.
+            </div>
+            <div class="card-note">
+              <strong class="note-title">Почему цена 9 900 ₸?</strong>
+              <p>
+                Это запись моего флагманского практикума 2023 года. За три года интерфейсы приложений слегка обновились, но фундамент — свет, композиция, ракурсы и движение камеры — не устарел ни на процент.
+              </p>
+              <p>
+                Чтобы не перезаписывать базу с нуля, я открываю доступ к оригинальным урокам по символической цене. Вы получаете выжимку практики без переплаты за свежую обёртку.
+              </p>
+            </div>
+            <div class="card-note">
+              <strong class="note-title">P.S. Что важно знать до оплаты</strong>
+              <p>
+                Это уроки в записи. Смотришь и делаешь упражнения в своём темпе.
+              </p>
+              <p>
+                Домашки я не проверяю, личной обратной связи нет. Если захочешь, чтобы я посмотрел твою подачу, это уже другой формат: напиши мне в WhatsApp.
+              </p>
+              <p>
+                В конце уроков я прошу скинуть задание в чат. В этом формате чата и проверки нет, поэтому делай задания для себя.
+              </p>
+            </div>
+          </div>
+          <a href="https://t.me/muratcoursebot?start=mobilo" target="_blank" rel="noopener" class="btn btn-neon">
+            Забрать за 9 900 ₸
+          </a>
+        </article>
+
+        <!-- Карточка 2: Голос влияния -->
+        <article class="card">
+          <div>
+            <div class="price-row">
+              <span class="price">9 900 ₸</span>
+            </div>
+            <h3>Мини-курс «Голос влияния» (10 уроков)</h3>
+            <p>
+              <strong>Для кого:</strong> Если при включении камеры включаются зажимы, голос садится,
+              взгляд бегает по суфлёру, а дубли получаются скованными.
+            </p>
+            <p>
+              Свой опыт у тебя уже есть — здесь учимся меньше зажиматься перед линзой,
+              включать голос и тело и делать первые честные дубли в своём темпе.
+            </p>
+            <p><strong>Что внутри:</strong></p>
+            <ul class="list-clean">
+              <li>Как снизить стартовое напряжение перед камерой и не относиться к съёмке как к экзамену.</li>
+              <li>Как справляться со страхом оценки, откладыванием и погоней за идеальным дублем.</li>
+              <li>Короткая разминка тела, дыхания и голоса перед кадром, свой рабочий регистр без искусственного баса, паузы вместо суеты и чёткая дикция.</li>
+              <li>Как говорить по коротким тезисам и смыслам вместо чтения текста с экрана.</li>
+            </ul>
+            <div class="meta-box" style="margin-top: 16px;">
+              <strong>Формат:</strong> 10 уроков в Telegram-боте, самостоятельное прохождение в своём темпе.
+            </div>
+            <div class="card-note">
+              <strong class="note-title">P.S. Что важно знать до оплаты</strong>
+              <p>
+                Это 10 уроков в записи. Смотришь и делаешь упражнения в своём темпе.
+              </p>
+              <p>
+                Домашки я не проверяю, личной обратной связи нет. Если захочешь, чтобы я посмотрел твою подачу, это уже другой формат: напиши мне в WhatsApp.
+              </p>
+              <p>
+                В конце уроков я прошу скинуть задание в чат. В этом формате чата и проверки нет, поэтому делай задания для себя.
+              </p>
+            </div>
+          </div>
+          <a href="https://t.me/muratcoursebot?start=voice" target="_blank" rel="noopener" class="btn btn-neon">
+            Забрать за 9 900 ₸
+          </a>
+        </article>
+      </div>
+
+      <!-- Оплата и отправка чека -->
+      <div id="payment" class="pay-panel">
+        <div class="pill" style="margin-bottom: 10px;">Оплата и доступ</div>
+        <h3>Как оплатить мини-курс и получить уроки</h3>
+        <p>
+          Переведи <strong>9 900 ₸</strong> на карту ниже, перейди в бота <strong>@muratcoursebot</strong> и отправь фото или файл чека для проверки.
+        </p>
+
+        <div class="card-number-box">
+          <div>
+            <div class="card-label">Номер карты для перевода (9 900 ₸)</div>
+            <div class="card-digits" id="card-number">4400 4302 1672 9548</div>
+            <div class="copy-status" id="copy-status"></div>
+          </div>
+          <button type="button" class="btn btn-neon btn-sm" onclick="copyCardNumber()">
+            Скопировать номер карты
+          </button>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-item">
+            <span class="step-num">ШАГ 1</span>
+            <h3>Перевод 9 900 ₸</h3>
+            <p>Скопируй номер карты <strong>4400 4302 1672 9548</strong> и отправь оплату за выбранный мини-курс.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">ШАГ 2</span>
+            <h3>Отправка чека в боте</h3>
+            <p>Зайди в <strong>@muratcoursebot</strong>, выбери курс, нажми «Отправить чек для проверки» и прикрепи чек.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">ШАГ 3</span>
+            <h3>Старт уроков</h3>
+            <p>После подтверждения оплаты бот откроет доступ к урокам прямо в переписке.</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a href="https://t.me/muratcoursebot?start=mobilo" target="_blank" rel="noopener" class="btn btn-neon">
+            Оплатить и открыть в боте (Мобилография)
+          </a>
+          <a href="https://t.me/muratcoursebot?start=voice" target="_blank" rel="noopener" class="btn btn-ghost">
+            Оплатить и открыть в боте (Голос влияния)
+          </a>
+          <a href="https://t.me/Murat_76video" target="_blank" rel="noopener" class="btn btn-ghost">
+            Вопросы по оплате: @Murat_76video
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК 3. КАК УСТРОЕНО ОБУЧЕНИЕ -->
+  <section>
+    <div class="container">
+      <div class="pill">Формат</div>
+      <h2>Как устроено обучение</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <h3>Сразу в Telegram</h3>
+            <p>
+              После выбора мини-курса открываешь уроки в боте с телефона — смотришь в удобное время, без сложных кабинетов и лишних паролей.
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>В своём темпе</h3>
+            <p>
+              Это самостоятельная работа: никто не подгоняет по срокам, не проверяет отчёты и не держит в жёстких рамках. Пробуешь приёмы сам в удобном ритме.
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Понятный вход без переплат</h3>
+            <p>
+              Каждый мини-курс стоит 9 900 ₸ — практическая база, которую можно сразу применить на ближайших съёмках на смартфон.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОМУ ПОДОЙДЁТ И БОЛИ АУДИТОРИИ -->
+  <section>
+    <div class="container">
+      <div class="pill">Задачи</div>
+      <h2>Кому подойдут эти мини-курсы</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <h3>Если тормозит картинка и монтаж («Мобилография»)</h3>
+            <ul class="list-clean">
+              <li>Откладываешь съёмки из-за техники: кажется, что без дорогой камеры, стабилизатора и студийного света нормального видео не сделать.</li>
+              <li>Ролики пролистывают на первой секунде из-за трясущихся рук, скучного ракурса с уровня глаз, жёлтых теней или шума в темноте.</li>
+              <li>Тонешь в монтаже: тратишь время впустую, а субтитры перекрывают кнопки в ленте.</li>
+              <li>Тормозишь из-за страха критики и оценки, а видео выходят пресными.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Если тормозит речь и зажимы («Голос влияния»)</h3>
+            <ul class="list-clean">
+              <li>Экспертам, предпринимателям и специалистам, у которых есть реальный опыт, но при включении камеры включаются скованность, суета или сомнения «я ещё недостаточно хорош».</li>
+              <li>Тем, кто устал читать по суфлёру — взгляд бегает, речь плоская, живого контакта не хватает.</li>
+              <li>Тем, кто хочет попробовать первые Reels и видео без затяжной теории и жёстких дедлайнов.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРОГРАММА КУРСА: МОБИЛОГРАФИЯ (14 УРОКОВ + БОНУС) -->
+  <section id="program-mobilo">
+    <div class="container">
+      <div class="pill">Мобилография • 9 900 ₸</div>
+      <h2>Программа курса: 14 уроков + бонус</h2>
+      <p class="lead">
+        От базы съёмки и монтажа на телефоне до звука, сценариев, первых заказов и работы со страхом камеры.
+      </p>
+
+      <div class="module-group">
+        <!-- Блок 1 -->
+        <div class="module-card">
+          <div class="module-head">
+            <h3>Блок 1. Железо, свет и движение на практике</h3>
+            <span class="module-tag">Уроки 1–5</span>
+          </div>
+          <div class="lessons-grid">
+            <div class="lesson-item">
+              <strong>1. Камера за 1,5 миллиона против смартфона: за что ты реально платишь</strong>
+              <span>Разбираем разницу в цене, весе, звуке и настройках, слабые места телефона (шумы в темноте, цифровой зум, сброс настроек) и съёмку через Blackmagic.</span>
+            </div>
+            <div class="lesson-item">
+              <strong>2. Выжимаем максимум из твоего телефона</strong>
+              <span>Мегапиксели, диафрагма, стабилизация, три камеры, съёмка в 60/120 кадров для плавного замедления и честный разбор того, что тянут разные модели смартфонов.</span>
+            </div>
+            <div class="lesson-item">
+              <strong>3. Кадры, которые не пролистывают: ракурсы, композиция и «походка ниндзя»</strong>
+              <span>Почему уровень глаз утомляет, как работают правило третей и смена планов, переворот телефона для нижнего ракурса и плавная ходьба без стабилизатора.</span>
+            </div>
+            <div class="lesson-item">
+              <strong>4. Дорогая предметка на коленке: чемодан, тортница и фонарик</strong>
+              <span>Съёмка товара с нуля: почему потолочный свет портит кадр, как ставить свет от окна, делать чёрный фон из чемодана, вращать объект, снимать капли воды и работать с масками и фоном в CapCut.</span>
+            </div>
+            <div class="lesson-item">
+              <strong>5. Живой портрет на улице: как снимать людей в движении</strong>
+              <span>Пасмурная погода как мягкий свет, наезды и облёты, чередование общих и крупных планов, длинная выдержка для размытия движения и живые позы вместо статики.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Блок 2 -->
+        <div class="module-card">
+          <div class="module-head">
+            <h3>Блок 2. Съёмка модели и монтаж ролика</h3>
+            <span class="module-tag">Уроки 6–10</span>
+          </div>
+          <div class="lessons-grid">
+            <div class="lesson-item">
+              <strong>6. Съёмка модели и клипа в кадре: от «дрона» на коленке до финального пролёта</strong>
+              <span>Работа с человеком в кадре, кадры с эффектом «дрона», крупные планы рук, волос и эмоций, пролёты и статичная точка без сдвига света и камеры.</span>
+            </div>
+            <div class="lesson-item">
+              <strong>7. Монтаж ролика в CapCut: ритм под бит, переходы и субтитры без ошибок</strong>
+              <span>Сборка видео от сырых дублей: звук и резка под бит, замедление без дёрганий, трекинг лица, переходы через наложение, ретушь без «пластика» и правильная позиция субтитров.</span>
+            </div>
+            <div class="lesson-item">
+              <strong>8. Ритм под бит, скрытые склейки и переходы через маски</strong>
+              <span>Подбор музыки, монтаж в такт, скрытые склейки через движение и положение объекта, работа с ключевыми точками и маски вместо штампованных эффектов.</span>
+            </div>
+            <div class="lesson-item">
+              <strong>9. Уличная съёмка, эффекты плёнки и звуки окружения</strong>
+              <span>Динамичные планы на улице, лёгкий расфокус и плёночная стилистика, добавление звуков среды (улица, транспорт) для глубины кадра.</span>
+            </div>
+            <div class="lesson-item">
+              <strong>10. Сложные переходы в телефоне: вырез фона, ключевые точки и сборка кадров</strong>
+              <span>Сборка эффектных переходов по частям через стоп-кадр, удаление фона (в том числе вручную ластиком) и движение элементов по ключевым точкам.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Блок 3 -->
+        <div class="module-card">
+          <div class="module-head">
+            <h3>Блок 3. Звук, сценарии, деньги и удержание зрителя</h3>
+            <span class="module-tag">Уроки 11–14</span>
+          </div>
+          <div class="lessons-grid">
+            <div class="lesson-item">
+              <strong>11. Звуковое оформление: как добавить объём и эффект присутствия</strong>
+              <span>Звуки действий (пакет, шаги, стук, взмах, переходы) и настройка громкости, чтобы видео ощущалось живым и объёмным.</span>
+            </div>
+            <div class="lesson-item">
+              <strong>12. ИИ для сценариев и идей: как быстро накидать раскадровку</strong>
+              <span>Использование нейросети как черновика для идей, вариантов и раскадровки (на примере ролика для кофейни) с обязательной ручной докруткой под себя.</span>
+            </div>
+            <div class="lesson-item">
+              <strong>13. Как удержать зрителя в экспертном видео: динамика без сложного продакшена</strong>
+              <span>Как оживить ролик с «говорящей головой» без смены локации за счёт динамичных субтитров, плашек, акцентов и движения кадра.</span>
+            </div>
+            <div class="lesson-item">
+              <strong>14. Первые деньги, упаковка профиля и поиск клиентов на съёмку</strong>
+              <span>Первые съёмки для практики и портфолио, шапка профиля, хайлайтсы, закрепы и обложки, поиск клиентов и дополнительные услуги.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Бонус в программе -->
+      <div class="bonus-box">
+        <div class="pill" style="margin-bottom: 12px;">Бонус в программе</div>
+        <h3>Страх камеры, осуждения и публичных выступлений</h3>
+        <p>
+          Многие откладывают съёмки не из-за нехватки знаний, а потому, что внутри сидит страх критики, чужой оценки и привычка делать всё только на «отлично». На этом бонус-уроке разберём:
+        </p>
+        <ul class="list-clean">
+          <li><strong>Откуда берётся страх публичности и критики.</strong> Почему при выходе в кадр или перед людьми включается страх ошибиться и остаться отвергнутым, хотя в реальности нас никто не бьёт и не выгоняет из группы.</li>
+          <li><strong>Ловушка перфекционизма и избегания.</strong> Как ожидание «идеального момента» и уход от рискованных шагов сжигают энергию и закрепляют ощущение, что ты «не готов».</li>
+          <li><strong>Опора на себя вместо оценочной зависимости.</strong> Простое упражнение на бумаге: выписать свои страхи в один столбик и ответить на них со стороны своей взрослой, поддерживающей части, вспоминая моменты, где ты уже был доволен собой.</li>
+        </ul>
+      </div>
+
+      <!-- Что получишь в результате -->
+      <div style="margin-top: 32px;">
+        <h3>Что ты получишь в результате</h3>
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="card">
+            <ul class="list-clean" style="margin-top: 0;">
+              <li><strong>Сэкономишь бюджет на старте.</strong> Начнёшь снимать на смартфон, который уже есть под рукой, вместо покупки дорогой камеры и обвеса.</li>
+              <li><strong>Поднимешь качество картинки и монтажа.</strong> Уберёшь лишнюю тряску и грубый свет, научишься монтировать под бит, делать живые склейки, добавлять звуки и ставить читаемые субтитры.</li>
+              <li><strong>Перестанешь зависеть от пустого листа.</strong> Быстрее соберёшь идею, раскадровку и сценарий и оживишь даже экспертный ролик.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <ul class="list-clean" style="margin-top: 0;">
+              <li><strong>Увидишь путь к окупаемости и проявлению.</strong> Поймёшь, как упаковать профиль, предложить услугу съёмки или контента и легче двигаться вперёд без ожидания идеальности.</li>
+              <li><strong>Снимешь часть внутреннего напряжения перед съёмкой.</strong> Поймёшь, как страх осуждения тормозит выход в кадр, и получишь простой способ дать себе право на первые живые попытки.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК 4. ОБ АВТОРЕ -->
+  <section id="author">
+    <div class="container">
+      <div class="pill">Об авторе</div>
+      <h2>Мурат Мамбетов</h2>
+
+      <div class="author-grid">
+        <div class="author-photo-card">
+          <img
+            src="clapper.jpg"
+            alt="Мурат Мамбетов — съёмка и работа в кадре"
+            onerror="this.style.display='none'; document.getElementById('author-photo-fallback').style.display='flex';"
+          />
+          <div id="author-photo-fallback" style="display:none; aspect-ratio:4/5; border-radius:14px; background:#171a21; border:1px dashed rgba(234,255,0,0.4); align-items:center; justify-content:center; text-align:center; padding:20px; color:#a3a9b8; font-size:14px;">
+            Положи файл <strong style="color:#eaff00; margin:0 4px;">clapper.jpg</strong> в одну папку с index.html.
+          </div>
+          <div class="author-photo-caption">
+            <span>Мурат Мамбетов</span>
+            <span class="tag">@Murat_76video</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="lead">
+            <strong>27 лет в прямом радиоэфире</strong> — Авторадио (Алматы), Русское Радио (Семей), Радио 7 (Семей).
+          </p>
+          <p class="lead" style="margin-top: 12px;">
+            Человек, который знает о работе перед микрофоном и камерой всё: от настройки голоса до управления вниманием тысячи людей.
+          </p>
+          <p class="lead" style="margin-top: 12px;">
+            Без теории из книжек. Никакой воды и «психологических медитаций». Только рабочие технологии, физиология речи и точечная механика снятия зажимов. Передал опыт сотен эфиров в жёсткий 3-часовой алгоритм, который даёт результат прямо на площадке.
+          </p>
+
+          <div class="author-facts">
+            <div class="fact-card">
+              <h3>Радиоэфир и практика</h3>
+              <p>27 лет в прямом эфире: Авторадио (Алматы), Русское Радио (Семей), Радио 7 (Семей).</p>
+            </div>
+            <div class="fact-card">
+              <h3>Эксперт по AI-контенту</h3>
+              <p>Создаю контент с использованием AI-инструментов: Kling, Seedance, Claude и др.</p>
+            </div>
+            <div class="fact-card full">
+              <h3>Делал контент брендам и артистам</h3>
+              <div class="chips">
+                <span class="chip neon">Alayfood (Астана)</span>
+                <span class="chip neon">Coca Cola Fest (Алматы)</span>
+                <span class="chip neon">New Wave (Астана)</span>
+                <span class="chip">Братья Гримм</span>
+                <span class="chip">БИ 2</span>
+                <span class="chip">U Models (Semey)</span>
+                <span class="chip">и другим</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <a href="https://t.me/Murat_76video" target="_blank" rel="noopener" class="btn btn-neon">
+              Написать в Telegram @Murat_76video
+            </a>
+            <a href="https://t.me/muratcoursebot" target="_blank" rel="noopener" class="btn btn-ghost">
+              Открыть бота @muratcoursebot
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК 5. ЧАСТЫЕ ВОПРОСЫ -->
+  <section>
+    <div class="container">
+      <div class="pill">FAQ</div>
+      <h2>Частые вопросы</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Что выбрать сначала — мобилографию или «Голос влияния»?</h3>
+          <p>
+            Оба курса стоят 9 900 ₸. Бери то, что сильнее тормозит прямо сейчас: картинку и съёмку на телефон или зажимы, голос и речь в кадре без суфлёра.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Можно ли пройти в удобное время?</h3>
+          <p>
+            Да, уроки лежат в Telegram-боте и открываются в твоём темпе. Обязаловки и жёстких сроков нет — возвращаешься и смотришь в своём ритме.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Подойдёт ли курс по мобилографии, если у меня не последний iPhone?</h3>
+          <p>
+            Да. Основа курса — свет, ракурсы, композиция, движение, звук и монтаж, а не погоня за самой дорогой моделью телефона.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Почему в уроках встречаются примеры и приложения не за вчерашний день?</h3>
+          <p>
+            Материалы записаны в 2023 году, но база съёмки, работа со светом и логика монтажа в телефоне не устаревают — именно поэтому курс стоит 9 900 ₸, а не десятки тысяч.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Нужен ли мощный компьютер для монтажа?</h3>
+          <p>
+            Нет, вся практическая сборка в уроках показана на телефоне.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>«У меня зажатый голос, и мне страшно снимать себя»</h3>
+          <p>
+            В «Голосе влияния» мы делаем разминку, работаем с паузами и опорой на тезисы, чтобы первые дубли шли спокойнее. А в мобилографии есть приёмы съёмки предметки и людей без личного участия в кадре плюс отдельный бонус-урок про страх камеры и осуждения.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК 6. ФИНАЛЬНЫЙ ПРИЗЫВ -->
+  <section>
+    <div class="container">
+      <div class="final-box">
+        <div class="pill">Старт</div>
+        <h2>Начни с одного понятного шага</h2>
+        <p class="lead">
+          9 900 ₸ — и у тебя на руках практические уроки в Telegram-боте. Хватит ждать «идеального момента» и бояться чужой оценки. Выбери мини-курс под свою задачу сейчас и сделай первые живые кадры в своём ритме.
+        </p>
+        <div class="actions">
+          <a href="https://t.me/muratcoursebot?start=mobilo" target="_blank" rel="noopener" class="btn btn-neon">
+            Мобилография — 9 900 ₸
+          </a>
+          <a href="https://t.me/muratcoursebot?start=voice" target="_blank" rel="noopener" class="btn btn-ghost">
+            Голос влияния — 9 900 ₸
+          </a>
+          <a href="https://t.me/Murat_76video" target="_blank" rel="noopener" class="btn btn-ghost">
+            Поддержка: @Murat_76video
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      Мурат Мамбетов • Бот: <a href="https://t.me/muratcoursebot" target="_blank" rel="noopener">@muratcoursebot</a> • Вопросы: <a href="https://t.me/Murat_76video" target="_blank" rel="noopener">@Murat_76video</a>
+    </div>
+  </footer>
+
+  <script>
+    function copyCardNumber() {
+      const rawNumber = "4400430216729548";
+      const statusEl = document.getElementById("copy-status");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(rawNumber).then(() => {
+          statusEl.textContent = "Номер карты 4400 4302 1672 9548 скопирован";
+        }).catch(() => {
+          fallbackCopy(rawNumber, statusEl);
+        });
+      } else {
+        fallbackCopy(rawNumber, statusEl);
+      }
+    }
+
+    function fallbackCopy(text, statusEl) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        statusEl.textContent = "Номер карты 4400 4302 1672 9548 скопирован";
+      } catch (e) {
+        statusEl.textContent = "Выдели и скопируй номер: 4400 4302 1672 9548";
+      }
+      document.body.removeChild(textarea);
+    }
+  </script>
+</body>
+</html>
